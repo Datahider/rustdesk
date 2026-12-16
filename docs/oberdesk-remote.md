@@ -26,39 +26,16 @@ An Oberdesk build must:
 - validate that server with
   `gXVYC9jCgYeX4nbRlw31WueEBBnYyYfXMMGMsGcTb7E=`;
 - support both incoming and outgoing connections;
-- keep incoming connections available without an Oberdesk account;
-- require an authenticated Oberdesk account before starting an outgoing
-  connection.
+- keep incoming and outgoing connections available without an account;
+- contain no authentication, balance, subscription or per-connection billing
+  flow.
 
-Hiding an outgoing control is not an authorization boundary. The Oberdesk
-backend and modified RustDesk infrastructure must reject an outgoing connection
-without a valid, single-use connection permit.
+## MVP commercial boundary
 
-## Billing contract
+The MVP is free. Authentication and payments are not part of the current
+product contract.
 
-Incoming connections are always free and do not require authentication.
-
-For each authenticated account, outgoing connections are billed as follows:
-
-- the first three successful outgoing connections in each Moscow-time calendar
-  month are free;
-- each subsequent successful outgoing connection costs 10 RUB;
-- no more than 400 RUB may be charged for connections in one calendar month;
-- after connection charges reach 400 RUB, further outgoing connections are free
-  until the end of that calendar month;
-- an active 299 RUB monthly subscription makes all outgoing connections free
-  during its subscription period;
-- the minimum balance top-up is 100 RUB.
-
-An outgoing connection is successful when the remote peer has accepted or
-authenticated it and the remote session reaches the connected state. A failed,
-cancelled or rejected attempt is not counted.
-
-Reconnecting the same authenticated account to the same remote peer within ten
-minutes after disconnection continues the previous connection and is not
-counted or charged again.
-
-Balance is charged to the account that starts the outgoing connection. If no
-free connection, subscription or monthly cap applies, the backend must refuse
-to issue a connection permit when the balance is below 10 RUB.
+If real usage creates material infrastructure load, the first commercial
+iteration will add authentication and a subscription. Per-connection billing
+may be considered only if users reject the subscription model.
 
