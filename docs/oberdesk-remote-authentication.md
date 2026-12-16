@@ -2,9 +2,9 @@
 
 ## Product boundary
 
-`Oberdesk Remote` is the full operator application. Starting an outgoing
-connection requires an Oberdesk account. `Oberdesk QuickSupport` is outside
-this authentication flow and remains usable without an account.
+`Oberdesk Remote` is one bidirectional application. Receiving an incoming
+connection is free and does not require an Oberdesk account. Starting an
+outgoing connection requires an Oberdesk account.
 
 The `/remote` bot command is not part of the current product contract.
 
@@ -37,5 +37,6 @@ No billing or remote-desktop state is stored in the `Key` bots.
 ## Security boundary
 
 Successful messenger authentication does not by itself grant access to the
-RustDesk infrastructure. The Oberdesk backend issues and revokes the device
-credential used by the modified rendezvous and relay servers.
+RustDesk infrastructure. The Oberdesk backend issues and revokes device
+credentials and single-use outgoing-connection permits enforced by the
+modified rendezvous and relay servers.
