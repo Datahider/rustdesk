@@ -7,26 +7,20 @@ struct BuildProfile {
     hard_settings: HashMap<&'static str, &'static str>,
 }
 
-fn quick_support_profile() -> BuildProfile {
+fn oberdesk_profile() -> BuildProfile {
     BuildProfile {
-        app_name: "Oberdesk QuickSupport",
+        app_name: "Oberdesk Remote",
         rendezvous_server: "91.189.84.11",
         server_key: "gXVYC9jCgYeX4nbRlw31WueEBBnYyYfXMMGMsGcTb7E=",
-        hard_settings: HashMap::from([
-            ("conn-type", "incoming"),
-            ("disable-settings", "Y"),
-            ("disable-ab", "Y"),
-            ("disable-account", "Y"),
-            ("disable-installation", "Y"),
-        ]),
+        hard_settings: HashMap::new(),
     }
 }
 
-#[cfg(feature = "oberdesk-quicksupport")]
+#[cfg(feature = "oberdesk")]
 pub(crate) fn apply_build_profile() {
     use hbb_common::config;
 
-    let profile = quick_support_profile();
+    let profile = oberdesk_profile();
     *config::APP_NAME.write().unwrap() = profile.app_name.to_owned();
     *config::PROD_RENDEZVOUS_SERVER.write().unwrap() = profile.rendezvous_server.to_owned();
     config::OVERWRITE_SETTINGS
@@ -43,7 +37,7 @@ pub(crate) fn apply_build_profile() {
     );
 }
 
-#[cfg(not(feature = "oberdesk-quicksupport"))]
+#[cfg(not(feature = "oberdesk"))]
 pub(crate) fn apply_build_profile() {}
 
 #[cfg(test)]
