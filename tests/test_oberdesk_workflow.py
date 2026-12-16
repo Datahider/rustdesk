@@ -8,8 +8,11 @@ class OberdeskWorkflowTests(unittest.TestCase):
             encoding="utf-8"
         )
 
-        self.assertIn("$env:GITHUB_PATH", workflow)
-        self.assertIn("$env:FLUTTER_ROOT", workflow)
+        self.assertIn(
+            r"($env:FLUTTER_ROOT + '\bin') | Out-File -FilePath "
+            r"$env:GITHUB_PATH",
+            workflow,
+        )
 
 
 if __name__ == "__main__":
