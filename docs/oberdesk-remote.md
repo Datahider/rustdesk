@@ -8,6 +8,15 @@ There is no separate QuickSupport build.
 The `oberdesk` Cargo feature produces the Oberdesk application. Builds without
 this feature retain the upstream RustDesk behavior.
 
+The supported Windows build command is:
+
+```powershell
+python3 build.py --portable --flutter --skip-portable-pack --hwcodec --vram --oberdesk
+```
+
+The `--oberdesk` build option must add the `oberdesk` Cargo feature. Omitting
+the option must not add that feature.
+
 ## Build contract
 
 An Oberdesk build must:
