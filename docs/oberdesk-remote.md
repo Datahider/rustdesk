@@ -14,8 +14,9 @@ The supported Windows build command is:
 python3 build.py --portable --flutter --hwcodec --vram --oberdesk
 ```
 
-The Windows CI build must add the Flutter SDK `bin` directory reported by the
-installer to `GITHUB_PATH` before invoking Flutter.
+The Windows CI build must install `unzip` before the Flutter action, then add
+the Flutter SDK `bin` directory reported by the installer to `GITHUB_PATH`
+before invoking Flutter.
 
 The `--oberdesk` build option must add the `oberdesk` Cargo feature. Omitting
 the option must not add that feature.
