@@ -11,7 +11,7 @@ this feature retain the upstream RustDesk behavior.
 The supported Windows build command is:
 
 ```powershell
-python3 build.py --portable --flutter --skip-portable-pack --hwcodec --vram --oberdesk
+python3 build.py --portable --flutter --hwcodec --vram --oberdesk
 ```
 
 The `--oberdesk` build option must add the `oberdesk` Cargo feature. Omitting
