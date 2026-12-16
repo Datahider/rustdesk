@@ -4,6 +4,7 @@
 
 `Oberdesk QuickSupport` is the portable Windows application that a support
 customer runs to receive remote assistance. It is not an operator console.
+It does not require an Oberdesk, Telegram or MAX account.
 
 ## Build contract
 
