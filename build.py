@@ -138,6 +138,11 @@ def make_parser():
         help='Build windows portable'
     )
     parser.add_argument(
+        '--oberdesk',
+        action='store_true',
+        help='Build Oberdesk Remote'
+    )
+    parser.add_argument(
         '--unix-file-copy-paste',
         action='store_true',
         help='Build with unix file copy paste feature'
@@ -316,6 +321,8 @@ def linux_packaging_branch():
 
 def get_features(args):
     features = ['inline'] if not args.flutter else []
+    if args.oberdesk:
+        features.append('oberdesk')
     if args.hwcodec:
         features.append('hwcodec')
     if args.vram:
