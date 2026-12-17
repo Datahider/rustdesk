@@ -3,7 +3,13 @@ fn main() {
     {
         use std::io::Write;
         let mut res = winres::WindowsResource::new();
-        res.set_icon("../../res/icon.ico")
+        println!("cargo:rerun-if-env-changed=OBERDESK");
+        let icon = if matches!(std::env::var("OBERDESK").as_deref(), Ok("1")) {
+            "../../flutter/windows/runner/resources/oberdesk_icon.ico"
+        } else {
+            "../../res/icon.ico"
+        };
+        res.set_icon(icon)
             .set_language(winapi::um::winnt::MAKELANGID(
                 winapi::um::winnt::LANG_ENGLISH,
                 winapi::um::winnt::SUBLANG_ENGLISH_US,

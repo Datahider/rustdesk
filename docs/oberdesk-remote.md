@@ -50,6 +50,8 @@ An Oberdesk build must:
   `#b9f227` accent;
 - identify itself as `Oberdesk Remote` in Windows file metadata and in the
   application title bar;
+- embed the Oberdesk icon in both the Windows application executable and the
+  portable wrapper distributed to users;
 - show `Об Oberdesk Remote` as the Russian About heading and link its Website
   entry to `https://oberdesk.ru/`;
 - retain the RustDesk attribution and license in the About page;

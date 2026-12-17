@@ -880,6 +880,16 @@ def get_flutter_windows_build_command(args):
     return command
 
 
+def get_portable_windows_build_command(args):
+    command = (
+        f'python3 ./generate.py -f ../../{flutter_build_dir_2} -o . '
+        f'-e ../../{flutter_build_dir_2}/rustdesk.exe'
+    )
+    if args.oberdesk:
+        return f'set "OBERDESK=1" && {command}'
+    return command
+
+
 def build_flutter_windows(version, features, skip_portable_pack, args):
     if not skip_cargo:
         system2(f'cargo build --locked --features {features} --lib --release')
@@ -895,8 +905,7 @@ def build_flutter_windows(version, features, skip_portable_pack, args):
         return
     os.chdir('libs/portable')
     system2('pip3 install -r requirements.txt')
-    system2(
-        f'python3 ./generate.py -f ../../{flutter_build_dir_2} -o . -e ../../{flutter_build_dir_2}/rustdesk.exe')
+    system2(get_portable_windows_build_command(args))
     os.chdir('../..')
     if os.path.exists('./rustdesk_portable.exe'):
         os.replace('./target/release/rustdesk-portable-packer.exe',
