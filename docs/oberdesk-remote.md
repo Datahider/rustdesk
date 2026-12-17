@@ -28,6 +28,8 @@ An Oberdesk build must:
 - use `Oberdesk Remote` as its application name;
 - use the Oberdesk mark and wordmark from `oberdesk.ru` instead of RustDesk
   application artwork;
+- render the complete Oberdesk mark and wordmark in near-black on light
+  surfaces so the initial `O` remains clearly legible;
 - use the Oberdesk visual palette: `#0b0e13` background, `#141a23` panels and
   `#b9f227` accent;
 - identify itself as `Oberdesk Remote` in Windows file metadata and in the
