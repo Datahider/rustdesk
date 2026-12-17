@@ -16,6 +16,8 @@ String applyProductBranding(String text,
   return text.replaceAll('RustDesk', 'Oberdesk Remote');
 }
 
+bool isRussianLocale(String locale) => locale.toLowerCase().startsWith('ru');
+
 const int kMaxVirtualDisplayCount = 4;
 const int kAllVirtualDisplay = -1;
 

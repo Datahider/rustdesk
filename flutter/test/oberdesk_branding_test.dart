@@ -34,4 +34,9 @@ void main() {
       'Powered by RustDesk',
     );
   });
+
+  test('Russian Oberdesk copy is selected from the current locale', () {
+    expect(isRussianLocale('ru_RU'), isTrue);
+    expect(isRussianLocale('en_US'), isFalse);
+  });
 }

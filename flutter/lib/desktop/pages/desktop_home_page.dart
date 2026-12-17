@@ -508,12 +508,14 @@ class _DesktopHomePageState extends State<DesktopHomePage>
     if (isWindows && !bind.isDisableInstallation()) {
       if (!bind.mainIsInstalled()) {
         final title = kOberdeskBuild
-            ? (isRussian ? 'Полный доступ Windows' : 'Full Windows access')
+            ? (isRussianLocale(localeName)
+                ? 'Полный доступ Windows'
+                : 'Full Windows access')
             : '';
         final content = bind.isOutgoingOnly()
             ? ''
             : kOberdeskBuild
-                ? (isRussian
+                ? (isRussianLocale(localeName)
                     ? 'Без установки Windows может блокировать управление окнами UAC. Установить Oberdesk Remote?'
                     : 'Without installation, Windows may block control of UAC windows. Install Oberdesk Remote?')
                 : 'install_tip';
