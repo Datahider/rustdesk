@@ -1619,7 +1619,8 @@ String translate(String name) {
   if (name.startsWith('Failed to') && name.contains(': ')) {
     return name.split(': ').map((x) => translate(x)).join(': ');
   }
-  return platformFFI.translate(name, localeName);
+  return applyProductBranding(platformFFI.translate(name, localeName),
+      source: name);
 }
 
 // This function must be kept the same as the one in rust and sciter code.
@@ -3824,7 +3825,10 @@ Widget loadPowered(BuildContext context) {
             style: Theme.of(context)
                 .textTheme
                 .bodySmall
-                ?.copyWith(fontSize: 9, decoration: TextDecoration.underline),
+                ?.copyWith(
+                    color: kOberdeskBuild ? const Color(0xFF8C97AA) : null,
+                    fontSize: 9,
+                    decoration: TextDecoration.underline),
           )),
     ),
   ).marginOnly(top: 6);
@@ -3858,7 +3862,9 @@ Future<String?> _resolveLogoAsset(Brightness brightness) async {
 }
 
 class _Logo extends StatefulWidget {
-  const _Logo();
+  final Brightness? brightness;
+
+  const _Logo({this.brightness});
 
   @override
   State<_Logo> createState() => _LogoState();
@@ -3876,8 +3882,9 @@ class _LogoState extends State<_Logo> {
 
   @override
   Widget build(BuildContext context) {
+    final brightness = widget.brightness ?? Theme.of(context).brightness;
     return FutureBuilder<String?>(
-      future: _logoFutureFor(Theme.of(context).brightness),
+      future: _logoFutureFor(brightness),
       builder: (BuildContext context, AsyncSnapshot<String?> snapshot) {
         final asset = snapshot.data;
         if (asset != null) {
@@ -3900,7 +3907,7 @@ class _LogoState extends State<_Logo> {
 }
 
 // max 300 x 60
-Widget loadLogo() => const _Logo();
+Widget loadLogo({Brightness? brightness}) => _Logo(brightness: brightness);
 
 Widget loadIcon(double size) {
   return Image.asset(

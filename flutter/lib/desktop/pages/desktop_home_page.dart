@@ -34,6 +34,11 @@ class DesktopHomePage extends StatefulWidget {
 
 const borderColor =
     kOberdeskBuild ? Color(0xFFB9F227) : Color(0xFF2F65BA);
+const _oberdeskPaneBackground = Color(0xFF0B0E13);
+const _oberdeskPanel = Color(0xFF141A23);
+const _oberdeskText = Color(0xFFF5F7FB);
+const _oberdeskMutedText = Color(0xFF8C97AA);
+const _oberdeskAccentText = Color(0xFF10130A);
 
 class _DesktopHomePageState extends State<DesktopHomePage>
     with AutomaticKeepAliveClientMixin, WidgetsBindingObserver {
@@ -88,7 +93,8 @@ class _DesktopHomePageState extends State<DesktopHomePage>
         ),
       Align(
         alignment: Alignment.center,
-        child: loadLogo(),
+        child: loadLogo(
+            brightness: kOberdeskBuild ? Brightness.dark : null),
       ),
       buildTip(context),
       if (!isOutgoingOnly) buildIDBoard(context),
@@ -126,12 +132,16 @@ class _DesktopHomePageState extends State<DesktopHomePage>
         ).marginOnly(bottom: 6, right: 6)
       ]);
     }
-    final textColor = Theme.of(context).textTheme.titleLarge?.color;
+    final textColor = kOberdeskBuild
+        ? _oberdeskText
+        : Theme.of(context).textTheme.titleLarge?.color;
     return ChangeNotifierProvider.value(
       value: gFFI.serverModel,
       child: Container(
         width: isIncomingOnly ? 280.0 : 200.0,
-        color: Theme.of(context).colorScheme.background,
+        color: kOberdeskBuild
+            ? _oberdeskPaneBackground
+            : Theme.of(context).colorScheme.background,
         child: Stack(
           children: [
             Column(
@@ -188,6 +198,9 @@ class _DesktopHomePageState extends State<DesktopHomePage>
 
   buildIDBoard(BuildContext context) {
     final model = gFFI.serverModel;
+    final textColor = kOberdeskBuild
+        ? _oberdeskText
+        : Theme.of(context).textTheme.titleLarge?.color;
     return Container(
       margin: const EdgeInsets.only(left: 20, right: 11),
       height: 57,
@@ -215,11 +228,9 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                           translate("ID"),
                           style: TextStyle(
                               fontSize: 14,
-                              color: Theme.of(context)
-                                  .textTheme
-                                  .titleLarge
-                                  ?.color
-                                  ?.withOpacity(0.5)),
+                              color: kOberdeskBuild
+                                  ? _oberdeskMutedText
+                                  : textColor?.withOpacity(0.5)),
                         ).marginOnly(top: 5),
                         buildPopupMenu(context)
                       ],
@@ -241,6 +252,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                         ),
                         style: TextStyle(
                           fontSize: 22,
+                          color: textColor,
                         ),
                       ).workaroundFreezeLinuxMint(),
                     ),
@@ -255,7 +267,9 @@ class _DesktopHomePageState extends State<DesktopHomePage>
   }
 
   Widget buildPopupMenu(BuildContext context) {
-    final textColor = Theme.of(context).textTheme.titleLarge?.color;
+    final textColor = kOberdeskBuild
+        ? _oberdeskText
+        : Theme.of(context).textTheme.titleLarge?.color;
     RxBool hover = false.obs;
     return InkWell(
       onTap: DesktopTabPage.onAddSetting,
@@ -265,8 +279,12 @@ class _DesktopHomePageState extends State<DesktopHomePage>
           () => CircleAvatar(
             radius: 15,
             backgroundColor: hover.value
-                ? Theme.of(context).scaffoldBackgroundColor
-                : Theme.of(context).colorScheme.background,
+                ? kOberdeskBuild
+                    ? _oberdeskPanel
+                    : Theme.of(context).scaffoldBackgroundColor
+                : kOberdeskBuild
+                    ? _oberdeskPaneBackground
+                    : Theme.of(context).colorScheme.background,
             child: Icon(
               Icons.more_vert_outlined,
               size: 20,
@@ -292,7 +310,9 @@ class _DesktopHomePageState extends State<DesktopHomePage>
   buildPasswordBoard2(BuildContext context, ServerModel model) {
     RxBool refreshHover = false.obs;
     RxBool editHover = false.obs;
-    final textColor = Theme.of(context).textTheme.titleLarge?.color;
+    final textColor = kOberdeskBuild
+        ? _oberdeskText
+        : Theme.of(context).textTheme.titleLarge?.color;
     final showOneTime = model.approveMode != 'click' &&
         model.verificationMethod != kUsePermanentPassword;
     return Container(
@@ -315,7 +335,10 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                   AutoSizeText(
                     translate("One-time Password"),
                     style: TextStyle(
-                        fontSize: 14, color: textColor?.withOpacity(0.5)),
+                        fontSize: 14,
+                        color: kOberdeskBuild
+                            ? _oberdeskMutedText
+                            : textColor?.withOpacity(0.5)),
                     maxLines: 1,
                   ),
                   Row(
@@ -337,7 +360,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                               contentPadding:
                                   EdgeInsets.only(top: 14, bottom: 10),
                             ),
-                            style: TextStyle(fontSize: 15),
+                            style: TextStyle(fontSize: 15, color: textColor),
                           ).workaroundFreezeLinuxMint(),
                         ),
                       ),
@@ -389,6 +412,18 @@ class _DesktopHomePageState extends State<DesktopHomePage>
 
   buildTip(BuildContext context) {
     final isOutgoingOnly = bind.isOutgoingOnly();
+    final titleStyle = kOberdeskBuild
+        ? Theme.of(context)
+            .textTheme
+            .titleLarge
+            ?.copyWith(color: _oberdeskText)
+        : Theme.of(context).textTheme.titleLarge;
+    final bodyStyle = kOberdeskBuild
+        ? Theme.of(context)
+            .textTheme
+            .bodySmall
+            ?.copyWith(color: _oberdeskMutedText)
+        : Theme.of(context).textTheme.bodySmall;
     return Padding(
       padding:
           const EdgeInsets.only(left: 20.0, right: 16, top: 16.0, bottom: 5),
@@ -403,7 +438,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                   alignment: Alignment.centerLeft,
                   child: Text(
                     translate("Your Desktop"),
-                    style: Theme.of(context).textTheme.titleLarge,
+                    style: titleStyle,
                   ),
                 ),
             ],
@@ -415,13 +450,13 @@ class _DesktopHomePageState extends State<DesktopHomePage>
             Text(
               translate("desk_tip"),
               overflow: TextOverflow.clip,
-              style: Theme.of(context).textTheme.bodySmall,
+              style: bodyStyle,
             ),
           if (isOutgoingOnly)
             Text(
               translate("outgoing_only_desk_tip"),
               overflow: TextOverflow.clip,
-              style: Theme.of(context).textTheme.bodySmall,
+              style: bodyStyle,
             ),
         ],
       ),
@@ -472,9 +507,17 @@ class _DesktopHomePageState extends State<DesktopHomePage>
 
     if (isWindows && !bind.isDisableInstallation()) {
       if (!bind.mainIsInstalled()) {
-        return buildInstallCard(
-            "", bind.isOutgoingOnly() ? "" : "install_tip", "Install",
-            () async {
+        final title = kOberdeskBuild
+            ? (isRussian ? 'Полный доступ Windows' : 'Full Windows access')
+            : '';
+        final content = bind.isOutgoingOnly()
+            ? ''
+            : kOberdeskBuild
+                ? (isRussian
+                    ? 'Без установки Windows может блокировать управление окнами UAC. Установить Oberdesk Remote?'
+                    : 'Without installation, Windows may block control of UAC windows. Install Oberdesk Remote?')
+                : 'install_tip';
+        return buildInstallCard(title, content, "Install", () async {
           await rustDeskWinManager.closeAllSubWindows();
           bind.mainGotoInstall();
         });
@@ -629,10 +672,12 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                   gradient: LinearGradient(
                 begin: Alignment.centerLeft,
                 end: Alignment.centerRight,
-                colors: [
-                  Color.fromARGB(255, 226, 66, 188),
-                  Color.fromARGB(255, 244, 114, 124),
-                ],
+                colors: kOberdeskBuild
+                    ? const [MyTheme.accent, MyTheme.accent]
+                    : const [
+                        Color.fromARGB(255, 226, 66, 188),
+                        Color.fromARGB(255, 244, 114, 124),
+                      ],
               )),
               padding: EdgeInsets.all(20),
               child: Column(
@@ -644,7 +689,9 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                                   child: Text(
                                 translate(title),
                                 style: TextStyle(
-                                    color: Colors.white,
+                                    color: kOberdeskBuild
+                                        ? _oberdeskAccentText
+                                        : Colors.white,
                                     fontWeight: FontWeight.bold,
                                     fontSize: 15),
                               ).marginOnly(bottom: 6)),
@@ -656,7 +703,9 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                             translate(content),
                             style: TextStyle(
                                 height: 1.5,
-                                color: Colors.white,
+                                color: kOberdeskBuild
+                                    ? _oberdeskAccentText
+                                    : Colors.white,
                                 fontWeight: FontWeight.normal,
                                 fontSize: 13),
                           ).marginOnly(bottom: 20)
@@ -671,8 +720,12 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                                       padding: 8,
                                       isOutline: true,
                                       text: translate(btnText),
-                                      textColor: Colors.white,
-                                      borderColor: Colors.white,
+                                      textColor: kOberdeskBuild
+                                          ? _oberdeskAccentText
+                                          : Colors.white,
+                                      borderColor: kOberdeskBuild
+                                          ? _oberdeskAccentText
+                                          : Colors.white,
                                       textSize: 20,
                                       radius: 10,
                                       onTap: onPressed,
@@ -691,7 +744,9 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                                         style: TextStyle(
                                             decoration:
                                                 TextDecoration.underline,
-                                            color: Colors.white,
+                                            color: kOberdeskBuild
+                                                ? _oberdeskAccentText
+                                                : Colors.white,
                                             fontSize: 12),
                                       )).marginOnly(top: 6)),
                             ]
@@ -704,7 +759,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
             child: IconButton(
               icon: Icon(
                 Icons.close,
-                color: Colors.white,
+                color: kOberdeskBuild ? _oberdeskAccentText : Colors.white,
                 size: 20,
               ),
               onPressed: closeCard,

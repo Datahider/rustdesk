@@ -8,6 +8,14 @@ export 'common/widgets/keyboard_shortcuts/shortcut_constants.dart';
 
 const bool kOberdeskBuild = bool.fromEnvironment('OBERDESK');
 
+String applyProductBranding(String text,
+    {required String source, bool oberdesk = kOberdeskBuild}) {
+  if (!oberdesk || source == 'powered_by_me') {
+    return text;
+  }
+  return text.replaceAll('RustDesk', 'Oberdesk Remote');
+}
+
 const int kMaxVirtualDisplayCount = 4;
 const int kAllVirtualDisplay = -1;
 
