@@ -15,6 +15,9 @@ src/version.rs
 cert.pfx
 *.bak
 *png
+!flutter/assets/oberdesk_icon.png
+!flutter/assets/oberdesk_logo_dark.png
+!flutter/assets/oberdesk_logo_light.png
 *svg
 *jpg
 sciter.dll

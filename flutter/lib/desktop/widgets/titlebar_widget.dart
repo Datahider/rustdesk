@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_hbb/consts.dart';
 
-const sidebarColor = Color(0xFF0C6AF6);
-const backgroundStartColor = Color(0xFF0583EA);
-const backgroundEndColor = Color(0xFF0697EA);
+const sidebarColor =
+    kOberdeskBuild ? Color(0xFF141A23) : Color(0xFF0C6AF6);
+const backgroundStartColor =
+    kOberdeskBuild ? Color(0xFF10151D) : Color(0xFF0583EA);
+const backgroundEndColor =
+    kOberdeskBuild ? Color(0xFF141A23) : Color(0xFF0697EA);
 
 class DesktopTitleBar extends StatelessWidget {
   final Widget? child;

@@ -6,6 +6,8 @@ import 'package:get/get.dart';
 
 export 'common/widgets/keyboard_shortcuts/shortcut_constants.dart';
 
+const bool kOberdeskBuild = bool.fromEnvironment('OBERDESK');
+
 const int kMaxVirtualDisplayCount = 4;
 const int kAllVirtualDisplay = -1;
 

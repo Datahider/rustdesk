@@ -249,10 +249,14 @@ class MyTheme {
   MyTheme._();
 
   static const Color grayBg = Color(0xFFEFEFF2);
-  static const Color accent = Color(0xFF0071FF);
-  static const Color accent50 = Color(0x770071FF);
-  static const Color accent80 = Color(0xAA0071FF);
-  static const Color canvasColor = Color(0xFF212121);
+  static const Color accent =
+      kOberdeskBuild ? Color(0xFFB9F227) : Color(0xFF0071FF);
+  static const Color accent50 =
+      kOberdeskBuild ? Color(0x77B9F227) : Color(0x770071FF);
+  static const Color accent80 =
+      kOberdeskBuild ? Color(0xAAB9F227) : Color(0xAA0071FF);
+  static const Color canvasColor =
+      kOberdeskBuild ? Color(0xFF0B0E13) : Color(0xFF212121);
   static const Color border = Color(0xFFCCCCCC);
   static const Color idColor = Color(0xFF00B6F0);
   static const Color darkGray = Color.fromARGB(255, 148, 148, 148);
@@ -430,6 +434,7 @@ class MyTheme {
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
         backgroundColor: MyTheme.accent,
+        foregroundColor: kOberdeskBuild ? Color(0xFF10130A) : null,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(8.0),
         ),
@@ -472,8 +477,10 @@ class MyTheme {
     useMaterial3: false,
     brightness: Brightness.dark,
     hoverColor: Color.fromARGB(255, 45, 46, 53),
-    scaffoldBackgroundColor: Color(0xFF18191E),
-    dialogBackgroundColor: Color(0xFF18191E),
+    scaffoldBackgroundColor:
+        kOberdeskBuild ? Color(0xFF0B0E13) : Color(0xFF18191E),
+    dialogBackgroundColor:
+        kOberdeskBuild ? Color(0xFF10151D) : Color(0xFF18191E),
     appBarTheme: AppBarTheme(
       shadowColor: Colors.transparent,
     ),
@@ -483,14 +490,15 @@ class MyTheme {
         borderRadius: BorderRadius.circular(18.0),
         side: BorderSide(
           width: 1,
-          color: Color(0xFF24252B),
+          color: kOberdeskBuild ? Color(0xFF252D39) : Color(0xFF24252B),
         ),
       ),
     ),
     scrollbarTheme: scrollbarThemeDark,
     inputDecorationTheme: (isDesktop || isWebDesktop)
         ? InputDecorationTheme(
-            fillColor: Color(0xFF24252B),
+            fillColor:
+                kOberdeskBuild ? Color(0xFF141A23) : Color(0xFF24252B),
             filled: true,
             isDense: true,
             border: OutlineInputBorder(
@@ -509,7 +517,7 @@ class MyTheme {
         color: accent80,
       ),
     ),
-    cardColor: Color(0xFF24252B),
+    cardColor: kOberdeskBuild ? Color(0xFF141A23) : Color(0xFF24252B),
     visualDensity: VisualDensity.adaptivePlatformDensity,
     tabBarTheme: const TabBarTheme(
       labelColor: Colors.white70,
@@ -533,7 +541,8 @@ class MyTheme {
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
         backgroundColor: MyTheme.accent,
-        foregroundColor: Colors.white,
+        foregroundColor:
+            kOberdeskBuild ? Color(0xFF10130A) : Colors.white,
         disabledForegroundColor: Colors.white70,
         disabledBackgroundColor: Colors.white10,
         shape: RoundedRectangleBorder(
@@ -543,7 +552,8 @@ class MyTheme {
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
-        backgroundColor: Color(0xFF24252B),
+        backgroundColor:
+            kOberdeskBuild ? Color(0xFF141A23) : Color(0xFF24252B),
         side: BorderSide(color: Colors.white12, width: 0.5),
         disabledForegroundColor: Colors.white70,
         foregroundColor: Colors.white70,
@@ -558,11 +568,13 @@ class MyTheme {
     listTileTheme: listTileTheme,
     menuBarTheme: MenuBarThemeData(
         style: MenuStyle(
-            backgroundColor: MaterialStatePropertyAll(Color(0xFF121212)))),
+            backgroundColor: MaterialStatePropertyAll(
+                kOberdeskBuild ? Color(0xFF10151D) : Color(0xFF121212)))),
     colorScheme: ColorScheme.dark(
-      primary: Colors.blue,
+      primary: kOberdeskBuild ? accent : Colors.blue,
       secondary: accent,
-      background: Color(0xFF24252B),
+      background:
+          kOberdeskBuild ? Color(0xFF141A23) : Color(0xFF24252B),
     ),
     popupMenuTheme: PopupMenuThemeData(
         shape: RoundedRectangleBorder(
@@ -3823,6 +3835,11 @@ const _kLightLogoAsset = 'assets/logo_light.png';
 const _kDarkLogoAsset = 'assets/logo_dark.png';
 
 List<String> _logoAssetCandidatesForBrightness(Brightness brightness) {
+  if (kOberdeskBuild) {
+    return brightness == Brightness.dark
+        ? ['assets/oberdesk_logo_dark.png']
+        : ['assets/oberdesk_logo_light.png'];
+  }
   return brightness == Brightness.dark
       ? [_kDarkLogoAsset, _kDefaultLogoAsset]
       : [_kLightLogoAsset, _kDefaultLogoAsset];
@@ -3886,7 +3903,8 @@ class _LogoState extends State<_Logo> {
 Widget loadLogo() => const _Logo();
 
 Widget loadIcon(double size) {
-  return Image.asset('assets/icon.png',
+  return Image.asset(
+      kOberdeskBuild ? 'assets/oberdesk_icon.png' : 'assets/icon.png',
       width: size,
       height: size,
       errorBuilder: (ctx, error, stackTrace) => SvgPicture.asset(

@@ -26,6 +26,15 @@ the option must not add that feature.
 An Oberdesk build must:
 
 - use `Oberdesk Remote` as its application name;
+- use the Oberdesk mark and wordmark from `oberdesk.ru` instead of RustDesk
+  application artwork;
+- use the Oberdesk visual palette: `#0b0e13` background, `#141a23` panels and
+  `#b9f227` accent;
+- identify itself as `Oberdesk Remote` in Windows file metadata and in the
+  application title bar;
+- show `Об Oberdesk Remote` as the Russian About heading and link its Website
+  entry to `https://oberdesk.ru/`;
+- retain the RustDesk attribution and license in the About page;
 - use `91.189.84.11` as its rendezvous server;
 - validate that server with
   `gXVYC9jCgYeX4nbRlw31WueEBBnYyYfXMMGMsGcTb7E=`;

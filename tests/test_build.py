@@ -14,6 +14,21 @@ class OberdeskBuildFeatureTests(unittest.TestCase):
 
         self.assertNotIn("oberdesk", build.get_features(args))
 
+    def test_oberdesk_windows_build_enables_visual_profile(self):
+        args = build.make_parser().parse_args(["--flutter", "--oberdesk"])
+
+        command = build.get_flutter_windows_build_command(args)
+
+        self.assertIn("--dart-define=OBERDESK=true", command)
+        self.assertTrue(command.startswith('set "OBERDESK=1" && '))
+
+    def test_default_windows_build_keeps_upstream_visual_profile(self):
+        args = build.make_parser().parse_args(["--flutter"])
+
+        command = build.get_flutter_windows_build_command(args)
+
+        self.assertNotIn("OBERDESK", command)
+
 
 if __name__ == "__main__":
     unittest.main()

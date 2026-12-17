@@ -52,7 +52,11 @@ END
 
 // Icon with lowest ID value placed first to ensure application icon
 // remains consistent on all systems.
+#ifdef OBERDESK
+IDI_APP_ICON            ICON                    "resources\\oberdesk_icon.ico"
+#else
 IDI_APP_ICON            ICON                    "resources\\app_icon.ico"
+#endif
 
 
 /////////////////////////////////////////////////////////////////////////////
@@ -89,6 +93,16 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
+#ifdef OBERDESK
+            VALUE "CompanyName", "Oberdesk" "\0"
+            VALUE "FileDescription", "Oberdesk Remote" "\0"
+            VALUE "FileVersion", VERSION_AS_STRING "\0"
+            VALUE "InternalName", "oberdesk-remote" "\0"
+            VALUE "LegalCopyright", "Copyright © 2026 Oberdesk." "\0"
+            VALUE "OriginalFilename", "Oberdesk-Remote.exe" "\0"
+            VALUE "ProductName", "Oberdesk Remote" "\0"
+            VALUE "ProductVersion", VERSION_AS_STRING "\0"
+#else
             VALUE "CompanyName", "Purslane Tech Pte. Ltd." "\0"
             VALUE "FileDescription", "RustDesk Remote Desktop" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
@@ -97,6 +111,7 @@ BEGIN
             VALUE "OriginalFilename", "rustdesk.exe" "\0"
             VALUE "ProductName", "RustDesk" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
+#endif
         END
     END
     BLOCK "VarFileInfo"

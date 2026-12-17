@@ -873,14 +873,21 @@ def build_flutter_arch_manjaro(version, features):
     system2('HBB=`pwd`/.. FLUTTER=1 makepkg -f')
 
 
-def build_flutter_windows(version, features, skip_portable_pack):
+def get_flutter_windows_build_command(args):
+    command = 'flutter build windows --release'
+    if args.oberdesk:
+        return f'set "OBERDESK=1" && {command} --dart-define=OBERDESK=true'
+    return command
+
+
+def build_flutter_windows(version, features, skip_portable_pack, args):
     if not skip_cargo:
         system2(f'cargo build --locked --features {features} --lib --release')
         if not os.path.exists("target/release/librustdesk.dll"):
             print("cargo build failed, please check rust source code.")
             exit(-1)
     os.chdir('flutter')
-    system2('flutter build windows --release')
+    system2(get_flutter_windows_build_command(args))
     os.chdir('..')
     shutil.copy2('target/release/deps/dylib_virtual_display.dll',
                  flutter_build_dir_2)
@@ -948,7 +955,8 @@ def main():
         os.chdir('../../..')
 
         if flutter:
-            build_flutter_windows(version, features, args.skip_portable_pack)
+            build_flutter_windows(
+                version, features, args.skip_portable_pack, args)
             return
         system2('cargo build --locked --release --features ' + features)
         # system2('upx.exe target/release/rustdesk.exe')
