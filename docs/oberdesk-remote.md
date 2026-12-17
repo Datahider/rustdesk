@@ -31,13 +31,21 @@ An Oberdesk build must:
 - render the home screen's left pane in `#0b0e13`, with the Oberdesk mark in
   `#b9f227`, its wordmark in white, primary text in white and secondary text
   in muted grey;
+- show `REMOTE` in small muted lettering below the Oberdesk wordmark;
+- render the ID and one-time-password values in near-black on their white
+  fields so both values remain legible;
 - render the portable Windows installation notice as a solid `#b9f227` card
   with near-black text and controls instead of the upstream warning gradient;
-- describe that installation notice as enabling reliable UAC and Windows
-  sign-in-screen access, and name the product `Oberdesk Remote`;
+- keep that notice compact and describe installation as enabling control of
+  Windows UAC windows;
+- keep a permanent footer in the left pane with the text
+  `Система Helpdesk в Telegram:` and a clickable `oberdesk.ru →` link to
+  `https://oberdesk.ru/`, including after the application is installed;
 - replace user-visible `RustDesk` product references with `Oberdesk Remote` in
   an Oberdesk build, while retaining upstream technical identifiers and the
   required RustDesk attribution and license in the About page;
+- show the RustDesk attribution only in the About page, not on the home
+  screen;
 - use the Oberdesk visual palette: `#0b0e13` background, `#141a23` panels and
   `#b9f227` accent;
 - identify itself as `Oberdesk Remote` in Windows file metadata and in the

@@ -86,15 +86,33 @@ class _DesktopHomePageState extends State<DesktopHomePage>
     final isOutgoingOnly = bind.isOutgoingOnly();
     final children = <Widget>[
       if (!isOutgoingOnly) buildPresetPasswordWarning(),
-      if (bind.isCustomClient())
+      if (bind.isCustomClient() && !kOberdeskBuild)
         Align(
           alignment: Alignment.center,
           child: loadPowered(context),
         ),
       Align(
         alignment: Alignment.center,
-        child: loadLogo(
-            brightness: kOberdeskBuild ? Brightness.dark : null),
+        child: kOberdeskBuild
+            ? Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  loadLogo(brightness: Brightness.dark),
+                  const Align(
+                    alignment: Alignment.centerRight,
+                    child: Text(
+                      'REMOTE',
+                      style: TextStyle(
+                        color: _oberdeskMutedText,
+                        fontSize: 9,
+                        fontWeight: FontWeight.w500,
+                        letterSpacing: 3,
+                      ),
+                    ),
+                  ).marginOnly(right: 20),
+                ],
+              )
+            : loadLogo(),
       ),
       buildTip(context),
       if (!isOutgoingOnly) buildIDBoard(context),
@@ -146,19 +164,31 @@ class _DesktopHomePageState extends State<DesktopHomePage>
           children: [
             Column(
               children: [
-                SingleChildScrollView(
-                  controller: _leftPaneScrollController,
-                  child: Column(
-                    key: _childKey,
-                    children: children,
+                if (kOberdeskBuild)
+                  Expanded(
+                    child: SingleChildScrollView(
+                      controller: _leftPaneScrollController,
+                      child: Column(
+                        key: _childKey,
+                        children: children,
+                      ),
+                    ),
                   ),
-                ),
-                Expanded(child: Container())
+                if (!kOberdeskBuild)
+                  SingleChildScrollView(
+                    controller: _leftPaneScrollController,
+                    child: Column(
+                      key: _childKey,
+                      children: children,
+                    ),
+                  ),
+                if (!kOberdeskBuild) Expanded(child: Container()),
+                if (kOberdeskBuild) buildOberdeskFooter(),
               ],
             ),
             if (isOutgoingOnly)
               Positioned(
-                bottom: 6,
+                bottom: kOberdeskBuild ? 58 : 6,
                 left: 12,
                 child: Align(
                   alignment: Alignment.centerLeft,
@@ -185,6 +215,47 @@ class _DesktopHomePageState extends State<DesktopHomePage>
               )
           ],
         ),
+      ),
+    );
+  }
+
+  Widget buildOberdeskFooter() {
+    final isRussian = isRussianLocale(localeName);
+    return Container(
+      width: double.infinity,
+      decoration: const BoxDecoration(
+        color: _oberdeskPaneBackground,
+        border: Border(top: BorderSide(color: _oberdeskPanel)),
+      ),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            isRussian
+                ? 'Система Helpdesk в Telegram:'
+                : 'Helpdesk in Telegram:',
+            textAlign: TextAlign.center,
+            style: const TextStyle(
+              color: _oberdeskMutedText,
+              fontSize: 10,
+            ),
+          ),
+          MouseRegion(
+            cursor: SystemMouseCursors.click,
+            child: GestureDetector(
+              onTap: () => launchUrl(Uri.parse('https://oberdesk.ru/')),
+              child: const Text(
+                'oberdesk.ru →',
+                style: TextStyle(
+                  color: MyTheme.accent,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -246,13 +317,18 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                       child: TextFormField(
                         controller: model.serverId,
                         readOnly: true,
+                        cursorColor: kOberdeskBuild
+                            ? _oberdeskAccentText
+                            : null,
                         decoration: InputDecoration(
                           border: InputBorder.none,
                           contentPadding: EdgeInsets.only(top: 10, bottom: 10),
                         ),
                         style: TextStyle(
                           fontSize: 22,
-                          color: textColor,
+                          color: kOberdeskBuild
+                              ? _oberdeskAccentText
+                              : textColor,
                         ),
                       ).workaroundFreezeLinuxMint(),
                     ),
@@ -355,12 +431,20 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                           child: TextFormField(
                             controller: model.serverPasswd,
                             readOnly: true,
+                            cursorColor: kOberdeskBuild
+                                ? _oberdeskAccentText
+                                : null,
                             decoration: InputDecoration(
                               border: InputBorder.none,
                               contentPadding:
                                   EdgeInsets.only(top: 14, bottom: 10),
                             ),
-                            style: TextStyle(fontSize: 15, color: textColor),
+                            style: TextStyle(
+                              fontSize: 15,
+                              color: kOberdeskBuild
+                                  ? _oberdeskAccentText
+                                  : textColor,
+                            ),
                           ).workaroundFreezeLinuxMint(),
                         ),
                       ),
@@ -516,13 +600,13 @@ class _DesktopHomePageState extends State<DesktopHomePage>
             ? ''
             : kOberdeskBuild
                 ? (isRussianLocale(localeName)
-                    ? 'Без установки Windows может блокировать управление окнами UAC. Установить Oberdesk Remote?'
-                    : 'Without installation, Windows may block control of UAC windows. Install Oberdesk Remote?')
+                    ? 'Без установки Windows может блокировать управление окнами UAC.'
+                    : 'Without installation, Windows may block control of UAC windows.')
                 : 'install_tip';
         return buildInstallCard(title, content, "Install", () async {
           await rustDeskWinManager.closeAllSubWindows();
           bind.mainGotoInstall();
-        });
+        }, compact: kOberdeskBuild);
       } else if (bind.mainIsInstalledLowerVersion()) {
         return buildInstallCard(
             "Status", "Your installation is lower version.", "Click to upgrade",
@@ -644,7 +728,8 @@ class _DesktopHomePageState extends State<DesktopHomePage>
       String? help,
       String? link,
       bool? closeButton,
-      String? closeOption}) {
+      String? closeOption,
+      bool compact = false}) {
     if (bind.mainGetBuildinOption(key: kOptionHideHelpCards) == 'Y' &&
         content != 'install_daemon_tip') {
       return const SizedBox();
@@ -681,7 +766,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                         Color.fromARGB(255, 244, 114, 124),
                       ],
               )),
-              padding: EdgeInsets.all(20),
+              padding: EdgeInsets.all(compact ? 14 : 20),
               child: Column(
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -710,7 +795,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                                     : Colors.white,
                                 fontWeight: FontWeight.normal,
                                 fontSize: 13),
-                          ).marginOnly(bottom: 20)
+                          ).marginOnly(bottom: compact ? 12 : 20)
                       ] +
                       (btnText.isNotEmpty
                           ? <Widget>[
@@ -719,7 +804,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                                   children: [
                                     FixedWidthButton(
                                       width: 150,
-                                      padding: 8,
+                                      padding: compact ? 6 : 8,
                                       isOutline: true,
                                       text: translate(btnText),
                                       textColor: kOberdeskBuild
@@ -728,7 +813,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                                       borderColor: kOberdeskBuild
                                           ? _oberdeskAccentText
                                           : Colors.white,
-                                      textSize: 20,
+                                      textSize: compact ? 18 : 20,
                                       radius: 10,
                                       onTap: onPressed,
                                     )
